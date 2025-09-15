@@ -1,0 +1,221 @@
+HTML LINK JOTFORM:
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>U.P.A. — Tax Intake Form</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;max-width:900px;margin:24px auto;padding:16px}
+    h1,h2{color:#1b2530}
+    label{display:block;margin-top:10px;font-weight:600}
+    .small{font-weight:normal;font-size:0.95em;color:#333}
+    fieldset{border:1px solid #ddd;padding:14px;margin-top:18px}
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    .col{flex:1 1 220px;min-width:180px}
+    input[type="text"], input[type="email"], input[type="tel"], input[type="date"], textarea, select {
+      width:100%;padding:8px;border:1px solid #ccc;border-radius:4px;margin-top:6px;
+    }
+    .muted{font-size:0.9em;color:#666}
+    .inline{display:inline-block;margin-right:12px}
+    .submit-wrap{text-align:center;margin-top:18px}
+  </style>
+</head>
+<body>
+  <h1>Upscale Precision Accounting — Tax Intake</h1>
+  <p class="small">Thanks for choosing U.P.A. — please complete this secure intake form. Upload files where requested. If you prefer, email documents instead.</p>
+
+  <form id="upa-tax-intake" method="post" enctype="multipart/form-data">
+    <fieldset>
+      <h2>1) Contact Information</h2>
+      <label>Full Name
+        <input name="full_name" type="text" required>
+      </label>
+      <div class="row">
+        <div class="col">
+          <label>Date of Birth
+            <input name="dob" type="date" required>
+          </label>
+        </div>
+        <div class="col">
+          <label>Phone Number
+            <input name="phone" type="tel" placeholder="(###) ###-####" required>
+          </label>
+        </div>
+        <div class="col">
+          <label>Email Address
+            <input name="email" type="email" required>
+          </label>
+        </div>
+      </div>
+      <label>Mailing Address
+        <textarea name="address" rows="2" required></textarea>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <h2>2) Filing Status</h2>
+      <label class="inline"><input type="radio" name="filing_status" value="Single" required> Single</label>
+      <label class="inline"><input type="radio" name="filing_status" value="Married Filing Jointly"> Married Filing Jointly</label>
+      <label class="inline"><input type="radio" name="filing_status" value="Married Filing Separately"> Married Filing Separately</label>
+      <label class="inline"><input type="radio" name="filing_status" value="Head of Household"> Head of Household</label>
+      <label class="inline"><input type="radio" name="filing_status" value="Qualifying Widow(er)"> Qualifying Widow(er)</label>
+
+      <div id="spouse-block" style="margin-top:14px;">
+        <p class="muted">Spouse information (only for married clients)</p>
+        <div class="row">
+          <div class="col">
+            <label>Spouse Full Name
+              <input name="spouse_name" type="text">
+            </label>
+          </div>
+          <div class="col">
+            <label>Spouse Date of Birth
+              <input name="spouse_dob" type="date">
+            </label>
+          </div>
+          <div class="col">
+            <label>Spouse SSN (or upload later)
+              <input name="spouse_ssn" type="text" placeholder="###-##-####">
+            </label>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <h2>3) Dependents</h2>
+      <label>Do you have dependents?
+        <select name="has_dependents">
+          <option value="No">No</option>
+          <option value="Yes">Yes</option>
+        </select>
+      </label>
+
+      <p class="muted">If yes, add dependent info (you may upload supporting documents below).</p>
+
+      <label>Dependent 1 — Full Name
+        <input name="dep1_name" type="text">
+      </label>
+      <div class="row">
+        <div class="col">
+          <label>Dependent 1 DOB
+            <input name="dep1_dob" type="date">
+          </label>
+        </div>
+        <div class="col">
+          <label>Relationship
+            <input name="dep1_rel" type="text">
+          </label>
+        </div>
+        <div class="col">
+          <label>Dependent 1 SSN
+            <input name="dep1_ssn" type="text">
+          </label>
+        </div>
+      </div>
+
+      <!-- Add more dependent blocks as needed -->
+    </fieldset>
+
+    <fieldset>
+      <h2>4) Income Sources (check all that apply)</h2>
+      <label><input type="checkbox" name="income_w2" value="W-2"> W-2 (employment)</label>
+      <label><input type="checkbox" name="income_1099" value="1099"> 1099 / Contract Income</label>
+      <label><input type="checkbox" name="income_self" value="Self-Employment"> Self-Employment / Business</label>
+      <label><input type="checkbox" name="income_rental" value="Rental"> Rental Income</label>
+      <label><input type="checkbox" name="income_invest" value="Investments"> Investments / Dividends</label>
+      <label><input type="checkbox" name="income_retirement" value="Retirement"> Retirement / Social Security</label>
+
+      <p class="muted">Uploads (attach W-2s, 1099s, K-1s, income summaries)</p>
+      <label>Upload W-2(s)
+        <input name="upload_w2" type="file" accept=".pdf,.jpg,.png,.doc,.docx">
+      </label>
+      <label>Upload 1099(s) / K-1(s)
+        <input name="upload_1099" type="file" accept=".pdf,.jpg,.png,.doc,.docx">
+      </label>
+      <label>Business income/expense summary (optional)
+        <input name="upload_business" type="file" accept=".pdf,.xlsx,.csv">
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <h2>5) Deductions & Credits</h2>
+      <label><input type="checkbox" name="ded_childcare" value="childcare"> Childcare expenses</label>
+      <label><input type="checkbox" name="ded_student_loan" value="student_loan"> Student loan interest</label>
+      <label><input type="checkbox" name="ded_retirement" value="retirement_contrib"> Retirement contributions</label>
+      <label><input type="checkbox" name="ded_home_owner" value="home_owner"> Homeowner (mortgage interest)</label>
+      <label><input type="checkbox" name="ded_medical" value="medical"> Medical expenses over 7.5% AGI</label>
+      <label><input type="checkbox" name="ded_energy" value="energy_credit"> Solar / energy-efficient upgrades</label>
+
+      <p class="muted">Attach receipts / statements below if applicable</p>
+      <label>Mortgage interest statement (Form 1098)
+        <input name="upload_mortgage" type="file" accept=".pdf,.jpg,.png">
+      </label>
+      <label>Receipts / invoices (childcare, medical, energy)
+        <input name="upload_receipts" type="file" accept=".pdf,.jpg,.png,.zip">
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <h2>6) Previous Tax Info</h2>
+      <label>Did you file taxes last year?
+        <select name="filed_last_year">
+          <option value="No">No</option>
+          <option value="Yes">Yes</option>
+        </select>
+      </label>
+      <label>Upload last year's tax return (recommended)
+        <input name="upload_prev_return" type="file" accept=".pdf">
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <h2>7) Refund Preferences</h2>
+      <label class="inline"><input type="radio" name="refund_method" value="Direct Deposit" required> Direct Deposit</label>
+      <label class="inline"><input type="radio" name="refund_method" value="Paper Check"> Paper Check</label>
+
+      <div id="bank-block" style="margin-top:12px;">
+        <label>Bank Name
+          <input name="bank_name" type="text">
+        </label>
+        <div class="row">
+          <div class="col">
+            <label>Routing Number
+              <input name="routing" type="text">
+            </label>
+          </div>
+          <div class="col">
+            <label>Account Number
+              <input name="account" type="text">
+            </label>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <h2>8) Additional Info & Consent</h2>
+      <label>Anything else we should know?
+        <textarea name="notes" rows="4"></textarea>
+      </label>
+
+      <label style="margin-top:10px">
+        <input name="consent" type="checkbox" required> I certify the information provided is true and complete and authorize Upscale Precision Accounting to prepare my tax return.
+      </label>
+
+      <label>Electronic signature (type full name)
+        <input name="esignature" type="text" placeholder="Type your full name">
+      </label>
+    </fieldset>
+
+    <div class="submit-wrap">
+      <button type="submit" style="padding:10px 18px;font-size:1rem;">Submit to U.P.A.</button>
+    </div>
+  </form>
+
+  <p class="muted" style="margin-top:20px">If you are collecting SSNs or sensitive files, please enable secure uploads and encryption on your form (see your form platform settings) before accepting submissions.</p>
+
+</body>
+</html>
